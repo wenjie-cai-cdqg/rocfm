@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rocfm"
+version = "0.1.0.dev0"
+description = "Riemannian minibatch optimal-transport couplings and spectral chords for Riemannian flow matching"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+dependencies = [
+    "torch>=2.1",
+    "numpy",
+    "scipy>=1.10",
+]
+
+[project.optional-dependencies]
+mesh = ["libigl>=2.5,<2.6"]
+test = ["pytest>=7"]
+
+[tool.setuptools.packages.find]
+include = ["rocfm*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
